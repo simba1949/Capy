@@ -1,0 +1,15 @@
+id = "agent-antigravity"
+name = "Antigravity Native ACP Subscription Adapter"
+version = "0.1.0"
+kind = "agent_adapter"
+tier = "tier3_managed"
+runtime = "native"
+command = "agent-antigravity"
+args = []
+protocols = []
+
+[permissions]
+network_hosts = []
+read_credentials = []
+filesystem_read = []
+spawn_subprocesses = true

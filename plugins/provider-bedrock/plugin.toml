@@ -1,0 +1,15 @@
+id = "provider-bedrock"
+name = "AWS Bedrock Tier 2B Local Bridge Plugin"
+version = "0.1.0"
+kind = "provider"
+tier = "tier2_b_bridge"
+runtime = "native"
+command = "provider-bedrock"
+args = []
+protocols = ["openai_chat", "anthropic_messages"]
+
+[permissions]
+network_hosts = ["bedrock-runtime.*.amazonaws.com"]
+read_credentials = []
+filesystem_read = []
+spawn_subprocesses = false

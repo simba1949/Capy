@@ -1,0 +1,9 @@
+[package]
+name = "capy-cli-updater"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+capy-core.workspace = true
+serde.workspace = true

@@ -1,0 +1,66 @@
+# Rust / Cargo
+target/
+**/*.rs.bk
+*.pdb
+
+# Node / TypeScript / Vite
+node_modules/
+dist/
+*.tsbuildinfo
+.eslintcache
+npm-debug.log*
+pnpm-debug.log*
+yarn-error.log*
+
+# Tauri generated artifacts
+apps/capy-desktop/src-tauri/gen/schemas/
+*.msi
+*.exe
+*.dmg
+*.AppImage
+*.deb
+*.rpm
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+
+# Go
+*.test
+*.out
+
+# Capy runtime & local secrets / data (never commit)
+.capy/
+ledger.db
+ledger.db-wal
+ledger.db-shm
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+.env
+.env.*
+!.env.example
+logs/
+*.log
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.swp
+*.swo
+*~

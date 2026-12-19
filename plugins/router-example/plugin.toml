@@ -1,0 +1,15 @@
+id = "router-example"
+name = "Custom Router Plugin Example"
+version = "0.1.0"
+kind = "router"
+tier = "tier1_direct"
+runtime = "native"
+command = "router-example"
+args = []
+protocols = []
+
+[permissions]
+network_hosts = []
+read_credentials = []
+filesystem_read = []
+spawn_subprocesses = false

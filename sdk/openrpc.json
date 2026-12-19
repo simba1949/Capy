@@ -1,0 +1,217 @@
+{
+  "openrpc": "1.3.2",
+  "info": {
+    "title": "Capy Plugin Protocol",
+    "version": "0.1.0",
+    "description": "Single source of truth OpenRPC schema for Capy out-of-process JSON-RPC 2.0 plugins (Tier 1 / 2A / 2B / 3 / Router)."
+  },
+  "methods": [
+    {
+      "name": "sys/ping",
+      "summary": "Health check invoked every 10s by capy-supervisor.",
+      "params": [],
+      "result": {
+        "name": "pingResult",
+        "schema": {
+          "type": "object",
+          "required": ["status", "pid"],
+          "properties": {
+            "status": { "type": "string" },
+            "pid": { "type": "integer" }
+          }
+        }
+      }
+    },
+    {
+      "name": "provider/discover_models",
+      "summary": "List available model identifiers for a provider.",
+      "params": [
+        { "name": "provider_id", "required": true, "schema": { "type": "string" } },
+        { "name": "base_url", "required": false, "schema": { "type": ["string", "null"] } }
+      ],
+      "result": {
+        "name": "discoverModelsResult",
+        "schema": {
+          "type": "object",
+          "required": ["models"],
+          "properties": { "models": { "type": "array", "items": { "type": "string" } } }
+        }
+      }
+    },
+    {
+      "name": "provider/plan_transport",
+      "summary": "Tier 1: Return TransportPlan using {{capy:cred:<id>}} placeholders only.",
+      "params": [
+        { "name": "provider_id", "required": true, "schema": { "type": "string" } },
+        { "name": "protocol", "required": true, "schema": { "type": "string" } },
+        { "name": "base_url", "required": false, "schema": { "type": ["string", "null"] } },
+        { "name": "endpoint_path", "required": false, "schema": { "type": ["string", "null"] } },
+        { "name": "upstream_model", "required": true, "schema": { "type": "string" } },
+        { "name": "credential_id", "required": false, "schema": { "type": ["string", "null"] } },
+        { "name": "custom_headers", "required": false, "schema": { "type": "object" } },
+        { "name": "stream", "required": false, "schema": { "type": "boolean" } }
+      ],
+      "result": {
+        "name": "transportPlan",
+        "schema": { "$ref": "#/components/schemas/TransportPlan" }
+      }
+    },
+    {
+      "name": "provider/transform_request",
+      "summary": "Tier 2A: Rewrite URL, headers, or JSON envelope before kernel injects secrets.",
+      "params": [
+        { "name": "input", "required": true, "schema": { "$ref": "#/components/schemas/TransformRequestInput" } }
+      ],
+      "result": {
+        "name": "transformRequestResult",
+        "schema": { "$ref": "#/components/schemas/TransformRequestResult" }
+      }
+    },
+    {
+      "name": "bridge/start",
+      "summary": "Tier 2B: Start ephemeral loopback HTTP bridge enforcing 256-bit X-Capy-Bridge-Token.",
+      "params": [
+        { "name": "provider_id", "required": true, "schema": { "type": "string" } },
+        { "name": "bridge_token", "required": true, "schema": { "type": "string", "minLength": 64, "maxLength": 64 } },
+        { "name": "protocol", "required": true, "schema": { "type": "string" } },
+        { "name": "base_url", "required": false, "schema": { "type": ["string", "null"] } },
+        { "name": "upstream_model", "required": true, "schema": { "type": "string" } },
+        { "name": "credential_id", "required": false, "schema": { "type": ["string", "null"] } }
+      ],
+      "result": {
+        "name": "bridgeStartResult",
+        "schema": {
+          "type": "object",
+          "required": ["endpoint_url", "protocol"],
+          "properties": {
+            "endpoint_url": { "type": "string" },
+            "protocol": { "type": "string" }
+          }
+        }
+      }
+    },
+    {
+      "name": "router/rank",
+      "summary": "Custom Router Plugin: reorder already-compliance-filtered candidates.",
+      "params": [
+        { "name": "requested_model", "required": true, "schema": { "type": "string" } },
+        { "name": "stream", "required": true, "schema": { "type": "boolean" } },
+        { "name": "candidates", "required": true, "schema": { "type": "array", "items": { "$ref": "#/components/schemas/RouterCandidateInfo" } } }
+      ],
+      "result": {
+        "name": "routerRankResult",
+        "schema": {
+          "type": "object",
+          "required": ["ordered_keys"],
+          "properties": { "ordered_keys": { "type": "array", "items": { "type": "string" } } }
+        }
+      }
+    },
+    {
+      "name": "agent/capabilities",
+      "summary": "Tier 3: Declare Agent Gateway capabilities.",
+      "params": [],
+      "result": { "name": "agentCapabilities", "schema": { "type": "object" } }
+    },
+    {
+      "name": "agent/session_create",
+      "summary": "Tier 3: Create a persistent native agent session.",
+      "params": [{ "name": "agent_id", "required": true, "schema": { "type": "string" } }],
+      "result": { "name": "sessionCreated", "schema": { "type": "object" } }
+    },
+    {
+      "name": "agent/session_resume",
+      "summary": "Tier 3: Resume a persisted native agent session.",
+      "params": [
+        { "name": "session_id", "required": true, "schema": { "type": "string" } },
+        { "name": "native_session_id", "required": true, "schema": { "type": "string" } }
+      ],
+      "result": { "name": "sessionResumed", "schema": { "type": "object" } }
+    },
+    {
+      "name": "agent/session_close",
+      "summary": "Tier 3: Close an agent session.",
+      "params": [{ "name": "session_id", "required": true, "schema": { "type": "string" } }],
+      "result": { "name": "sessionClosed", "schema": { "type": "object" } }
+    },
+    {
+      "name": "agent/turn_submit",
+      "summary": "Tier 3: Submit a prompt turn; streams events via `agent/event` notifications.",
+      "params": [
+        { "name": "session_id", "required": true, "schema": { "type": "string" } },
+        { "name": "prompt", "required": true, "schema": { "type": "string" } }
+      ],
+      "result": { "name": "turnResult", "schema": { "type": "object" } }
+    },
+    {
+      "name": "agent/turn_cancel",
+      "summary": "Tier 3: Cancel an in-flight turn.",
+      "params": [{ "name": "session_id", "required": true, "schema": { "type": "string" } }],
+      "result": { "name": "cancelResult", "schema": { "type": "object" } }
+    },
+    {
+      "name": "agent/permission_reply",
+      "summary": "Tier 3: Deliver HITL permission decision.",
+      "params": [
+        { "name": "request_id", "required": true, "schema": { "type": "string" } },
+        { "name": "decision", "required": true, "schema": { "type": "object" } }
+      ],
+      "result": { "name": "replyResult", "schema": { "type": "object" } }
+    }
+  ],
+  "components": {
+    "schemas": {
+      "TransportPlan": {
+        "type": "object",
+        "required": ["url", "method", "headers", "protocol", "tier"],
+        "properties": {
+          "url": { "type": "string" },
+          "method": { "type": "string" },
+          "headers": { "type": "object", "additionalProperties": { "type": "string" } },
+          "protocol": { "type": "string" },
+          "tier": { "type": "string" }
+        }
+      },
+      "TransformRequestInput": {
+        "type": "object",
+        "required": ["provider_id", "protocol", "url", "method", "headers", "body_json", "upstream_model"],
+        "properties": {
+          "provider_id": { "type": "string" },
+          "protocol": { "type": "string" },
+          "url": { "type": "string" },
+          "method": { "type": "string" },
+          "headers": { "type": "object" },
+          "body_json": {},
+          "upstream_model": { "type": "string" },
+          "credential_id": { "type": ["string", "null"] },
+          "stream": { "type": "boolean" }
+        }
+      },
+      "TransformRequestResult": {
+        "type": "object",
+        "required": ["url", "method", "headers", "body_json"],
+        "properties": {
+          "url": { "type": "string" },
+          "method": { "type": "string" },
+          "headers": { "type": "object" },
+          "body_json": {}
+        }
+      },
+      "RouterCandidateInfo": {
+        "type": "object",
+        "required": ["key", "provider_id", "group", "model_id", "priority", "input_per_1m_usd", "output_per_1m_usd", "capability_score", "billing_mode"],
+        "properties": {
+          "key": { "type": "string" },
+          "provider_id": { "type": "string" },
+          "group": { "type": "string" },
+          "model_id": { "type": "string" },
+          "priority": { "type": "integer" },
+          "input_per_1m_usd": { "type": "number" },
+          "output_per_1m_usd": { "type": "number" },
+          "capability_score": { "type": "integer" },
+          "billing_mode": { "type": "string" }
+        }
+      }
+    }
+  }
+}

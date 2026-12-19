@@ -1,0 +1,17 @@
+[workspace]
+
+[package]
+name = "capy-desktop"
+version = "0.1.0"
+edition = "2021"
+description = "Decoupled Tauri 2 thin shell for Capy local AI resource control plane"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+capy-core = { path = "../../../crates/capy-core" }
+capy-gateway = { path = "../../../crates/capy-gateway" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tauri = { version = "2", features = [] }

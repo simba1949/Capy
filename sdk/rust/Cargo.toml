@@ -1,0 +1,9 @@
+[package]
+name = "capy-plugin-sdk"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+capy-core.workspace = true
+serde_json.workspace = true

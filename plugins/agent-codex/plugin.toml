@@ -1,0 +1,15 @@
+id = "agent-codex"
+name = "Codex Official Subscription Adapter"
+version = "0.1.0"
+kind = "agent_adapter"
+tier = "tier3_managed"
+runtime = "native"
+command = "agent-codex"
+args = []
+protocols = []
+
+[permissions]
+network_hosts = []
+read_credentials = []
+filesystem_read = []
+spawn_subprocesses = true

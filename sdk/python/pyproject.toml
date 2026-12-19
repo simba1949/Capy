@@ -1,0 +1,5 @@
+[project]
+name = "capy-plugin-sdk"
+version = "0.1.0"
+description = "Zero-dependency Python SDK for Capy JSON-RPC 2.0 stdio plugins."
+requires-python = ">=3.10"

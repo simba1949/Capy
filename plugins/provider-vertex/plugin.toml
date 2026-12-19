@@ -1,0 +1,15 @@
+id = "provider-vertex"
+name = "Vertex AI Tier 2A Hook Provider Plugin"
+version = "0.1.0"
+kind = "provider"
+tier = "tier2_a_hook"
+runtime = "native"
+command = "provider-vertex"
+args = []
+protocols = ["gemini"]
+
+[permissions]
+network_hosts = ["*.googleapis.com"]
+read_credentials = []
+filesystem_read = []
+spawn_subprocesses = false

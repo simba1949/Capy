@@ -1,0 +1,14 @@
+[package]
+name = "capy-discovery"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+capy-core.workspace = true
+capy-kernel.workspace = true
+chrono.workspace = true
+dirs.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tokio.workspace = true

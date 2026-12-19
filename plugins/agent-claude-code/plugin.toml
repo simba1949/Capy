@@ -1,0 +1,15 @@
+id = "agent-claude-code"
+name = "Claude Code Official Subscription Adapter"
+version = "0.1.0"
+kind = "agent_adapter"
+tier = "tier3_managed"
+runtime = "native"
+command = "agent-claude-code"
+args = []
+protocols = []
+
+[permissions]
+network_hosts = []
+read_credentials = []
+filesystem_read = []
+spawn_subprocesses = true

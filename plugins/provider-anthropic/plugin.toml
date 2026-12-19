@@ -1,0 +1,15 @@
+id = "provider-anthropic"
+name = "Anthropic Messages Tier 1 Provider Plugin"
+version = "0.1.0"
+kind = "provider"
+tier = "tier1_direct"
+runtime = "native"
+command = "provider-anthropic"
+args = []
+protocols = ["anthropic_messages"]
+
+[permissions]
+network_hosts = ["*"]
+read_credentials = []
+filesystem_read = []
+spawn_subprocesses = false

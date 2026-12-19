@@ -1,0 +1,16 @@
+[package]
+name = "agent-antigravity"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "agent-antigravity"
+path = "src/main.rs"
+
+[dependencies]
+capy-core.workspace = true
+capy-protocol-acp.workspace = true
+serde_json.workspace = true
+tokio.workspace = true
+uuid.workspace = true
